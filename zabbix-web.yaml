@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zabbix-web
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: zabbix-web }
+  template:
+    metadata:
+      labels: { app: zabbix-web }
+    spec:
+      containers:
+        - name: zabbix-web
+          image: zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_SERVER_HOST
+              value: zabbix-db
+            - name: POSTGRES_USER
+              value: zabbix
+            - name: POSTGRES_DB
+              value: zabbix
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: zabbix-db, key: password }
+            - name: ZBX_SERVER_HOST
+              value: zabbix-server
+            - name: PHP_TZ
+              value: America/Bahia
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zabbix-web
+  namespace: monitoring
+spec:
+  type: NodePort
+  selector: { app: zabbix-web }
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30081
