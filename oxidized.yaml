@@ -4,12 +4,14 @@ metadata:
   name: oxidized-config
   namespace: monitoring
 data:
-  router.db: "192.168.1.250:ios:lab"
+  router.db: "
+              MIKROTIK-CHR:192.168.1.239:routeros:mikrotik:2290
+             "
   config: |
     ---
-    username: oxidized
-    password: troque-esta-senha
-    model: ios
+    username: username
+    password: password
+    model: RouterOS
     interval: 3600
     use_syslog: false
     debug: false
@@ -20,7 +22,10 @@ data:
     rest: 0.0.0.0:8888
     next_adds_job: false
     vars: {}
-    groups: {}
+    groups:
+      mikrotik:
+        username: backup-oxidized
+        password: 123teste
     models: {}
     pid: "/home/oxidized/.config/oxidized/pid"
     crash:
@@ -35,8 +40,15 @@ data:
         delimiter: !ruby/regexp /:/
         map:
           name: 0
-          model: 1
-          group: 2
+          ip: 1
+          model: 2
+          group: 3
+        vars_map:
+          ssh_port: 4
+          enable: 5
+    model_map:
+      cisco: ios
+      juniper: junos
     output:
       default: git
       git:
