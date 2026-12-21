@@ -88,8 +88,8 @@ editados com frequência:
 - `config`: usuário, senha, modelo padrão, intervalo de coleta
   e o restante da configuração do Oxidized.
 - `router.db`: a lista de equipamentos, um por linha, no
-  formato `nome_ou_ip:modelo:grupo`. Exemplo:
-  `192.168.1.250:ios:lab`. O nome precisa resolver no DNS ou
+  formato `name:ip:modelo:grupo:port`. Exemplo:
+  `MIKROTIK-EXEMPLO:192.168.1.10:routeros:mikrotik:22`. O nome precisa resolver no DNS ou
   ser um IP — nome que não resolve faz o Oxidized descartar o
   equipamento e, se a lista ficar vazia, ele nem sobe.
 
