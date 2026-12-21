@@ -4,9 +4,9 @@ metadata:
   name: oxidized-config
   namespace: monitoring
 data:
-  router.db: "
-              MIKROTIK-CHR:192.168.1.239:routeros:mikrotik:2290
-             "
+  router.db: |
+              MIKROTIK-EXEMPLO:192.168.1.10:routeros:mikrotik:22
+              MIKROTIK2-EXEMPLO:192.168.1.20:routeros:mikrotik:22
   config: |
     ---
     username: username
