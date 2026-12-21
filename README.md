@@ -27,7 +27,7 @@ Para usar o `kubectl` sem `sudo`:
 
 ## 2. Clonar este repositório
 
-    git clone git@github.com:luccohunter/monitoring-k3s.git
+     git clone https://github.com/luccohunter/monitoring-k3s.git
     cd monitoring-k3s
 
 ## 3. Criar o namespace e os segredos
