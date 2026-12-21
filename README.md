@@ -1,5 +1,8 @@
 # monitoring-k3s
 
+<img width="966" height="904" alt="image" src="https://github.com/user-attachments/assets/1d50c05c-518a-4e93-9209-a0de2515e297" />
+
+
 Stack de monitoramento em Kubernetes (k3s): Grafana, Zabbix 8
 (PostgreSQL + Server + Web) e Oxidized, com Ingress (Traefik)
 e acesso NodePort.
