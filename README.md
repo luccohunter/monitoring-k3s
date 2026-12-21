@@ -1,6 +1,7 @@
 # monitoring-k3s
 
-<img width="966" height="904" alt="image" src="https://github.com/user-attachments/assets/1d50c05c-518a-4e93-9209-a0de2515e297" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/325427d3-9c59-423b-a824-5a5202e1c8b5" />
+
 
 
 Stack de monitoramento em Kubernetes (k3s): Grafana, Zabbix 8
