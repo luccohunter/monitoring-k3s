@@ -111,3 +111,21 @@ para um Secret.
 - `zabbix-web.yaml` — Deployment e Service do Zabbix Web
 - `oxidized.yaml` — ConfigMap, PVC, Deployment e Service do Oxidized
 - `ingress.yaml` — regras de nome para os três serviços web
+
+
+## Integração Grafana → Zabbix
+
+O plugin da fonte de dados do Zabbix já vem instalado no
+Grafana. Para configurar: Connections → Data sources →
+alexanderzobnin-zabbix-datasource.
+
+Na URL, usar o nome interno do Service do Zabbix Web —
+o Grafana roda dentro do cluster e alcança o Zabbix pelo
+nome, não pelo IP do nó nem por localhost:
+
+    http://zabbix-web:8080/api_jsonrpc.php
+
+Depois preencher o usuário e a senha do Zabbix (na primeira
+vez, usuário `Admin`, senha `zabbix`) e clicar em
+**Save & test**. A resposta de sucesso confirma que o
+Grafana alcançou a API do Zabbix.
